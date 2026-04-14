@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "email": { "type": "string", "description": "User's email address" },
+        "photoURL": { "type": "string", "description": "User's profile picture URL" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "A cooking recipe",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Recipe ID" },
+        "title": { "type": "string", "description": "Title of the recipe" },
+        "description": { "type": "string", "description": "Short description" },
+        "ingredients": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of ingredients"
+        },
+        "instructions": { "type": "string", "description": "Cooking instructions in Markdown" },
+        "prepTime": { "type": "number", "description": "Preparation time in minutes" },
+        "cookTime": { "type": "number", "description": "Cooking time in minutes" },
+        "servings": { "type": "number", "description": "Number of servings" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Category tags (e.g., Vegan, Dessert)"
+        },
+        "imageUrl": { "type": "string", "description": "URL to recipe image" },
+        "authorId": { "type": "string", "description": "UID of the user who created it" },
+        "authorName": { "type": "string", "description": "Name of the author" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp" },
+        "isPublic": { "type": "boolean", "description": "Whether the recipe is visible to everyone" }
+      },
+      "required": ["title", "ingredients", "instructions", "authorId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/recipes/{recipeId}": {
+      "schema": "Recipe",
+      "description": "Recipe documents"
+    }
+  }
+}
